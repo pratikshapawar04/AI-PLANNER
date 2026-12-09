@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <title>Agent Trio | AI Event Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-mark">A<span>3</span></div>
+            <div>
+                <h2>AGENT TRIO</h2>
+                <small>AI EVENT PLANNER</small>
+            </div>
+            <button class="mobile-close" id="closeSidebar" aria-label="Close menu">×</button>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="side-nav">
+            <button class="nav-link active" data-page="dashboard">
+                <span class="nav-icon">⌂</span> Dashboard
+            </button>
+            <button class="nav-link" data-page="command">
+                <span class="nav-icon">✧</span> AI Command Center
+                <span class="nav-tag">AI</span>
+            </button>
+            <button class="nav-link" data-page="builder">
+                <span class="nav-icon">＋</span> Event Builder
+            </button>
+            <button class="nav-link" data-page="agents">
+                <span class="nav-icon">◈</span> Agent Workspace
+            </button>
+        </nav>
+
+        <div class="workspace-label">MANAGEMENT</div>
+
+        <nav class="side-nav">
+            <button class="nav-link" data-page="schedule">
+                <span class="nav-icon">▦</span> Smart Schedule
+            </button>
+            <button class="nav-link" data-page="budget">
+                <span class="nav-icon">◉</span> Budget Studio
+            </button>
+            <button class="nav-link" data-page="guests">
+                <span class="nav-icon">♧</span> Guest Manager
+            </button>
+            <button class="nav-link" data-page="tasks">
+                <span class="nav-icon">☷</span> Task Manager
+            </button>
+            <button class="nav-link" data-page="risks">
+                <span class="nav-icon">⚑</span> Risk Intelligence
+            </button>
+            <button class="nav-link" data-page="saved">
+                <span class="nav-icon">▣</span> Saved Events
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-link" data-page="settings">
+                <span class="nav-icon">⚙</span> Settings
+            </button>
+            <div class="sidebar-help">
+                <div class="help-icon">✦</div>
+                <strong>Plan with clarity.</strong>
+                <p>Three agents. One smarter event.</p>
+                <button data-page="command" class="help-button">Explore agents →</button>
+            </div>
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div class="profile-info">
+                    <strong>Event Planner</strong>
+                    <small>Personal workspace</small>
+                </div>
+                <span class="profile-menu">•••</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+                <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Dashboard</strong></div>
+            </div>
+            <div class="topbar-right">
+                <div class="system-status"><span></span> System ready</div>
+                <button class="icon-button" id="topCreate" title="Create event">＋</button>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="page-dashboard">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">YOUR EVENT WORKSPACE</p>
+                        <h1>Good planning starts here<span class="heading-dot">.</span></h1>
+                        <p class="muted">Your event operations, organized in one intelligent workspace.</p>
+                    </div>
+                    <button class="primary-button" data-page="builder">＋ Create new event</button>
+                </div>
+
+                <div class="welcome-banner">
+                    <div class="welcome-content">
+                        <div class="banner-pill"><span></span> AGENT TRIO INTELLIGENCE</div>
+                        <h2>One idea. Three agents.<br><em>One complete plan.</em></h2>
+                        <p>Turn your event vision into an organized plan with strategy, execution and risk review.</p>
+                        <button class="light-button" data-page="command">Launch Command Center <span>→</span></button>
+                    </div>
+                    <div class="banner-art" aria-hidden="true">
+                        <div class="orbit orbit-one"></div>
+                        <div class="orbit orbit-two"></div>
+                        <div class="orbit orbit-three"></div>
+                        <div class="orbit-core">A3</div>
+                        <div class="orbit-node node-one">M</div>
+                        <div class="orbit-node node-two">W</div>
+                        <div class="orbit-node node-three">D</div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div><h2>Workspace overview</h2><p class="muted">A quick look at your planning activity.</p></div>
+                    <span class="subtle-label">LIVE LOCAL DATA</span>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Total events</span><span class="stat-icon purple">▦</span></div>
+                        <h2 id="statEvents">0</h2><small>Events in your workspace</small>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Tasks completed</span><span class="stat-icon green">✓</span></div>
+                        <h2 id="statTasks">0%</h2><small id="statTaskCaption">No tasks yet</small>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Guest count</span><span class="stat-icon blue">♧</span></div>
+                        <h2 id="statGuests">0</h2><small>Across your events</small>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Planned budget</span><span class="stat-icon orange">₹</span></div>
+                        <h2 id="statBudget">₹0</h2><small>Total event budget</small>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel events-panel">
+                        <div class="panel-heading">
+                            <div><h3>Your events</h3><p class="muted">Recently created plans</p></div>
+                            <button class="text-button" data-page="saved">View all →</button>
+                        </div>
+                        <div id="dashboardEvents" class="event-list empty-state">
+                            <div class="empty-icon">▦</div>
+                            <strong>Your workspace is ready</strong>
+                            <p>Create your first event to see it here.</p>
+                            <button class="outline-button" data-page="builder">Create an event</button>
+                        </div>
+                    </div>
+
+                    <div class="panel activity-panel">
+                        <div class="panel-heading"><div><h3>Agent Trio</h3><p class="muted">Your planning team</p></div><span class="live-badge">● READY</span></div>
+                        <div class="mini-agent">
+                            <div class="agent-avatar mastermind">M</div>
+                            <div><strong>Mastermind</strong><small>Strategy & planning</small></div>
+                            <span class="agent-ready">Ready</span>
+                        </div>
+                        <div class="mini-agent">
+                            <div class="agent-avatar workhorse">W</div>
+                            <div><strong>Workhorse</strong><small>Tasks & execution</small></div>
+                            <span class="agent-ready">Ready</span>
+                        </div>
+                        <div class="mini-agent">
+                            <div class="agent-avatar devil">D</div>
+                            <div><strong>Devil's Advocate</strong><small>Risk & quality review</small></div>
+                            <span class="agent-ready">Ready</span>
+                        </div>
+                        <button class="outline-button full-button" data-page="agents">Explore agent workspace →</button>
+                    </div>
+                </div>
+
+                <div class="panel quick-actions">
+                    <div><h3>Quick actions</h3><p class="muted">Jump straight into your work.</p></div>
+                    <button class="quick-action" data-page="builder"><span>＋</span><strong>New event</strong><small>Start a plan</small></button>
+                    <button class="quick-action" data-page="tasks"><span>☷</span><strong>Manage tasks</strong><small>Track progress</small></button>
+                    <button class="quick-action" data-page="budget"><span>₹</span><strong>View budget</strong><small>Review expenses</small></button>
+                    <button class="quick-action" data-page="schedule"><span>▦</span><strong>Open schedule</strong><small>See timeline</small></button>
+                </div>
+            </section>
+
+            <!-- COMMAND CENTER -->
+            <section class="page" id="page-command">
+                <div class="page-heading">
+                    <div><p class="eyebrow">INTELLIGENCE HUB</p><h1>AI Command Center<span class="heading-dot">.</span></h1><p class="muted">Describe your idea. Let the three-agent workflow organize the plan.</p></div>
+                    <span class="subtle-label">THREE-AGENT WORKFLOW</span>
+                </div>
+
+                <div class="command-hero">
+                    <div class="command-copy">
+                        <span class="banner-pill"><span></span> YOUR IDEA STARTS HERE</span>
+                        <h2>What are we<br><em>planning today?</em></h2>
+                        <p>Give your event a name and a short description. You can add detailed information in Event Builder.</p>
+                    </div>
+                    <div class="command-symbol">✧</div>
+                </div>
+
+                <div class="panel command-input-panel">
+                    <label for="commandIdea">Describe your event idea</label>
+                    <textarea id="commandIdea" rows="4" placeholder="Example: I want to organize a memorable college cultural fest for around 300 students..."></textarea>
+                    <div class="command-bottom"><small>Be as descriptive as you like. You can refine the details later.</small><button class="primary-button" id="commandStart">Start agent workflow →</button></div>
+                </div>
+
+                <div class="section-heading"><div><h2>Meet your agents</h2><p class="muted">Each agent has a distinct responsibility.</p></div></div>
+                <div class="agent-grid">
+                    <article class="agent-card agent-card-purple">
+                        <div class="agent-card-top"><div class="agent-avatar large mastermind">M</div><span>01 / STRATEGY</span></div>
+                        <h3>Mastermind</h3><p class="agent-role">The strategic architect</p>
+                        <p>Transforms your idea into a structured event blueprint, identifies priorities and creates the planning direction.</p>
+                        <div class="agent-tags"><span>Planning</span><span>Structure</span><span>Strategy</span></div>
+                    </article>
+                    <article class="agent-card agent-card-blue">
+                        <div class="agent-card-top"><div class="agent-avatar large workhorse">W</div><span>02 / EXECUTION</span></div>
+                        <h3>Workhorse</h3><p class="agent-role">The execution specialist</p>
+                        <p>Breaks the plan into actionable tasks, creates a schedule and organizes the event resources.</p>
+                        <div class="agent-tags"><span>Tasks</span><span>Timeline</span><span>Resources</span></div>
+                    </article>
+                    <article class="agent-card agent-card-orange">
+                        <div class="agent-card-top"><div class="agent-avatar large devil">D</div><span>03 / REVIEW</span></div>
+                        <h3>Devil's Advocate</h3><p class="agent-role">The critical reviewer</p>
+                        <p>Challenges assumptions, identifies possible risks and suggests improvements before execution.</p>
+                        <div class="agent-tags"><span>Risk review</span><span>Quality</span><span>Solutions</span></div>
+                    </article>
+                </div>
+                <div id="commandWorkflow" class="panel workflow-panel hidden">
+                    <div class="panel-heading"><div><h3>Workflow activity</h3><p class="muted">Your planning sequence</p></div><span id="workflowStatus" class="live-badge">PREPARING</span></div>
+                    <div id="workflowSteps"></div>
+                    <div id="workflowResult"></div>
+                </div>
+            </section>
+
+            <!-- EVENT BUILDER -->
+            <section class="page" id="page-builder">
+                <div class="page-heading">
+                    <div><p class="eyebrow">EVENT CONFIGURATION</p><h1>Event Builder<span class="heading-dot">.</span></h1><p class="muted">Add the details needed to build your event plan.</p></div>
+                    <span class="subtle-label">PLAN CONFIGURATION</span>
+                </div>
+                <form id="eventForm" class="builder-layout">
+                    <div class="panel form-panel">
+                        <div class="form-section-title"><span>01</span><div><h3>Event identity</h3><p class="muted">Start with the basics.</p></div></div>
+                        <div class="form-grid">
+                            <div class="field full"><label for="eventName">Event name *</label><input id="eventName" required maxlength="80" placeholder="e.g. Annual College Fest"></div>
+                            <div class="field"><label for="eventType">Event type *</label><select id="eventType" required><option value="">Select event type</option><option>Birthday</option><option>Wedding</option><option>College Fest</option><option>Conference</option><option>Workshop</option><option>Corporate Event</option><option>Concert</option><option>Family Gathering</option><option>Other</option></select></div>
+                            <div class="field"><label for="eventDate">Event date *</label><input type="date" id="eventDate" required></div>
+                            <div class="field"><label for="eventLocation">Venue / Location *</label><input id="eventLocation" required placeholder="City, venue or online"></div>
+                            <div class="field"><label for="eventDuration">Duration</label><select id="eventDuration"><option>Half day</option><option selected>Full day</option><option>2 days</option><option>3 days</option><option>1 week</option></select></div>
+                        </div>
+
+                        <div class="form-divider"></div>
+                        <div class="form-section-title"><span>02</span><div><h3>Audience & budget</h3><p class="muted">Define your event scale.</p></div></div>
+                        <div class="form-grid">
+                            <div class="field"><label for="eventGuests">Expected guests *</label><input type="number" id="eventGuests" min="1" max="100000" required placeholder="e.g. 150"></div>
+                            <div class="field"><label for="eventBudget">Total budget (₹) *</label><input type="number" id="eventBudget" min="1" required placeholder="e.g. 50000"></div>
+                            <div class="field full"><label for="eventPreferences">Additional preferences</label><textarea id="eventPreferences" rows="4" placeholder="Theme, food preferences, special requirements, important activities..."></textarea></div>
+                        </div>
+                        <div class="form-actions"><button type="reset" class="outline-button">Clear form</button><button type="submit" class="primary-button">Generate event plan →</button></div>
+                    </div>
+
+                    <aside class="builder-aside">
+                        <div class="panel tips-panel"><div class="tips-icon">✦</div><h3>Planning tip</h3><p>Accurate guest counts and a realistic budget help create a more useful starting plan.</p></div>
+                        <div class="panel builder-agent-panel"><h3>Your planning team</h3><div class="mini-agent"><div class="agent-avatar mastermind">M</div><div><strong>Mastermind</strong><small>Builds the strategy</small></div></div><div class="mini-agent"><div class="agent-avatar workhorse">W</div><div><strong>Workhorse</strong><small>Organizes execution</small></div></div><div class="mini-agent"><div class="agent-avatar devil">D</div><div><strong>Devil's Advocate</strong><small>Reviews the plan</small></div></div></div>
+                    </aside>
+                </form>
+            </section>
+
+            <!-- AGENT WORKSPACE -->
+            <section class="page" id="page-agents">
+                <div class="page-heading"><div><p class="eyebrow">YOUR DIGITAL TEAM</p><h1>Agent Workspace<span class="heading-dot">.</span></h1><p class="muted">Understand the role of each agent in your event workflow.</p></div></div>
+                <div class="agent-grid">
+                    <article class="agent-card agent-card-purple"><div class="agent-card-top"><div class="agent-avatar large mastermind">M</div><span>AGENT 01</span></div><h3>Mastermind</h3><p class="agent-role">Strategy & planning</p><p>Creates the event blueprint, organizes priorities and divides the event into manageable stages.</p><div class="agent-responsibilities"><strong>Responsibilities</strong><ul><li>Understand event objectives</li><li>Structure the event plan</li><li>Suggest planning priorities</li><li>Allocate budget categories</li></ul></div></article>
+                    <article class="agent-card agent-card-blue"><div class="agent-card-top"><div class="agent-avatar large workhorse">W</div><span>AGENT 02</span></div><h3>Workhorse</h3><p class="agent-role">Execution & coordination</p><p>Converts the strategy into tasks, milestones and an organized execution checklist.</p><div class="agent-responsibilities"><strong>Responsibilities</strong><ul><li>Generate action items</li><li>Prepare the event schedule</li><li>Organize resources</li><li>Track task progress</li></ul></div></article>
+                    <article class="agent-card agent-card-orange"><div class="agent-card-top"><div class="agent-avatar large devil">D</div><span>AGENT 03</span></div><h3>Devil's Advocate</h3><p class="agent-role">Risk & quality review</p><p>Checks the proposed plan for possible issues and recommends ways to improve preparedness.</p><div class="agent-responsibilities"><strong>Responsibilities</strong><ul><li>Identify possible risks</li><li>Review budget assumptions</li><li>Suggest backup arrangements</li><li>Improve event readiness</li></ul></div></article>
+                </div>
+                <div class="panel agent-note"><span>✧</span><div><strong>How the workflow works</strong><p>The agents currently run as a local demonstration using JavaScript rules and sample planning logic. They do not connect to an external AI model.</p></div></div>
+                <button class="primary-button" data-page="command">Open Command Center →</button>
+            </section>
+
+            <!-- SCHEDULE -->
+            <section class="page" id="page-schedule">
+                <div class="page-heading"><div><p class="eyebrow">TIME & MILESTONES</p><h1>Smart Schedule<span class="heading-dot">.</span></h1><p class="muted">Your event timeline, arranged in one place.</p></div><button class="outline-button" onclick="window.print()">Print schedule</button></div>
+                <div class="panel"><div class="panel-heading"><div><h3>Event timeline</h3><p class="muted" id="scheduleEventName">Select an event to view its schedule.</p></div><select id="scheduleEventSelect" class="compact-select"><option value="">Choose event</option></select></div><div id="scheduleContent" class="timeline empty-state"><div class="empty-icon">▦</div><strong>No schedule selected</strong><p>Create an event to generate a sample timeline.</p></div></div>
+            </section>
+
+            <!-- BUDGET -->
+            <section class="page" id="page-budget">
+                <div class="page-heading"><div><p class="eyebrow">FINANCIAL OVERVIEW</p><h1>Budget Studio<span class="heading-dot">.</span></h1><p class="muted">Understand your planned event budget.</p></div></div>
+                <div class="budget-summary-grid">
+                    <div class="budget-total-card"><span>Total planned budget</span><h2 id="budgetTotal">₹0</h2><small id="budgetEventLabel">No event selected</small></div>
+                    <div class="panel budget-mini-stat"><span>Estimated allocation</span><h2 id="budgetAllocated">₹0</h2><small>Category-wise planning estimate</small></div>
+                    <div class="panel budget-mini-stat"><span>Per guest estimate</span><h2 id="budgetPerGuest">₹0</h2><small>Based on expected attendance</small></div>
+                </div>
+                <div class="panel"><div class="panel-heading"><div><h3>Budget breakdown</h3><p class="muted">Suggested allocation by category.</p></div><select id="budgetEventSelect" class="compact-select"><option value="">Choose event</option></select></div><div id="budgetContent" class="empty-state"><div class="empty-icon">₹</div><strong>No budget data yet</strong><p>Create an event to see a suggested budget breakdown.</p></div></div>
+            </section>
+
+            <!-- GUESTS -->
+            <section class="page" id="page-guests">
+                <div class="page-heading"><div><p class="eyebrow">PEOPLE & ATTENDANCE</p><h1>Guest Manager<span class="heading-dot">.</span></h1><p class="muted">Maintain a simple guest list and RSVP status.</p></div></div>
+                <div class="panel">
+                    <div class="panel-heading"><div><h3>Add a guest</h3><p class="muted">Guest information is saved in this browser.</p></div></div>
+                    <form id="guestForm" class="inline-form"><input id="guestName" required placeholder="Guest name"><input id="guestEmail" type="email" placeholder="Email (optional)"><select id="guestEvent" required><option value="">Choose event</option></select><button class="primary-button" type="submit">＋ Add guest</button></form>
+                </div>
+                <div class="stats-grid guest-stats"><article class="stat-card"><span>All guests</span><h2 id="guestTotal">0</h2></article><article class="stat-card"><span>Confirmed</span><h2 id="guestConfirmed">0</h2></article><article class="stat-card"><span>Pending</span><h2 id="guestPending">0</h2></article><article class="stat-card"><span>Declined</span><h2 id="guestDeclined">0</h2></article></div>
+                <div class="panel"><div class="panel-heading"><div><h3>Guest list</h3><p class="muted">Update RSVP status as needed.</p></div></div><div id="guestList" class="table-wrap"><p class="muted empty-message">No guests added yet.</p></div></div>
+            </section>
+
+            <!-- TASKS -->
+            <section class="page" id="page-tasks">
+                <div class="page-heading"><div><p class="eyebrow">EXECUTION TRACKER</p><h1>Task Manager<span class="heading-dot">.</span></h1><p class="muted">Turn your event plan into completed actions.</p></div></div>
+                <div class="panel">
+                    <div class="panel-heading"><div><h3>Add a task</h3><p class="muted">Create a task for one of your events.</p></div></div>
+                    <form id="taskForm" class="inline-form"><input id="taskName" required placeholder="What needs to be done?"><select id="taskEvent" required><option value="">Choose event</option></select><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select><button type="submit" class="primary-button">＋ Add task</button></form>
+                </div>
+                <div class="panel"><div class="panel-heading"><div><h3>Task progress</h3><p class="muted">Your current execution checklist.</p></div><strong id="taskProgressText">0% complete</strong></div><div class="progress-track"><div id="taskProgressBar" class="progress-fill"></div></div><div id="taskList" class="task-list"><p class="muted empty-message">No tasks yet. Create an event to generate suggested tasks.</p></div></div>
+            </section>
+
+            <!-- RISKS -->
+            <section class="page" id="page-risks">
+                <div class="page-heading"><div><p class="eyebrow">PREPAREDNESS & QUALITY</p><h1>Risk Intelligence<span class="heading-dot">.</span></h1><p class="muted">Review possible event challenges before they happen.</p></div></div>
+                <div class="panel"><div class="panel-heading"><div><h3>Risk review</h3><p class="muted">Select an event to review its planning considerations.</p></div><select id="riskEventSelect" class="compact-select"><option value="">Choose event</option></select></div><div id="riskContent" class="risk-list empty-state"><div class="empty-icon">⚑</div><strong>No event selected</strong><p>Create an event to see its risk review.</p></div></div>
+                <div class="panel agent-note"><span>!</span><div><strong>Important</strong><p>Risk items are general planning prompts, not predictions or professional safety assessments. Review venue rules and consult qualified event professionals for safety-critical arrangements.</p></div></div>
+            </section>
+
+            <!-- SAVED -->
+            <section class="page" id="page-saved">
+                <div class="page-heading"><div><p class="eyebrow">YOUR PLANNING LIBRARY</p><h1>Saved Events<span class="heading-dot">.</span></h1><p class="muted">Access and manage plans saved in your browser.</p></div><button class="primary-button" data-page="builder">＋ New event</button></div>
+                <div id="savedEvents" class="saved-grid"><div class="panel empty-state"><div class="empty-icon">▣</div><strong>No saved events</strong><p>Your event plans will appear here.</p></div></div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page" id="page-settings">
+                <div class="page-heading"><div><p class="eyebrow">WORKSPACE PREFERENCES</p><h1>Settings<span class="heading-dot">.</span></h1><p class="muted">Manage your local planner preferences.</p></div></div>
+                <div class="panel settings-panel">
+                    <h3>Workspace preferences</h3>
+                    <div class="settings-row"><div><strong>Planner name</strong><p class="muted">Name displayed in your workspace.</p></div><input id="settingName" placeholder="Event Planner"></div>
+                    <div class="settings-row"><div><strong>Currency</strong><p class="muted">Currency used for budget display.</p></div><select id="settingCurrency"><option value="INR">Indian Rupee (₹)</option><option value="USD">US Dollar ($)</option><option value="EUR">Euro (€)</option></select></div>
+                    <div class="settings-row"><div><strong>Local data</strong><p class="muted">Your plans are stored in this browser.</p></div><span class="live-badge">● LOCAL STORAGE</span></div>
+                    <button class="primary-button" id="saveSettings">Save preferences</button>
+                </div>
+                <div class="panel danger-panel"><h3>Data management</h3><p class="muted">This action permanently clears your Agent Trio data from this browser.</p><button class="danger-button" id="clearData">Clear all local data</button></div>
+            </section>
+
+            <footer class="app-footer"><span>AGENT TRIO <b>·</b> AI EVENT PLANNER</span><span>Plan smarter. Celebrate better.</span></footer>
+        </main>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<script src="script.js"></script>
+</body>
+</html>
